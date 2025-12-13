@@ -29,4 +29,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/coins/', views.get_coins),
     path('api/favorites/', views.manage_favorites),
+    path('api/auth/register/', views.RegisterView.as_view()),
+    path('api/auth/login/', views.CustomLoginView.as_view()),
 ]
