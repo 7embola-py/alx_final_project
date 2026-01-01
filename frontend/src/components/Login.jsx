@@ -17,8 +17,22 @@ const Login = () => {
             localStorage.setItem('token', res.data.token);
             navigate('/');
         } catch (err) {
-            alert('Login failed');
             console.error(err);
+            if (err.response && err.response.data) {
+                let errorMsg = 'Login failed:\n';
+                const data = err.response.data;
+                
+                if (typeof data === 'object') {
+                    Object.keys(data).forEach(key => {
+                        errorMsg += `${key}: ${data[key]}\n`;
+                    });
+                } else {
+                    errorMsg += JSON.stringify(data);
+                }
+                alert(errorMsg);
+            } else {
+                alert('Login failed. Please check your connection.');
+            }
         }
     };
 

@@ -19,8 +19,24 @@ const Register = () => {
             alert('Registration successful! Please login.');
             navigate('/login');
         } catch (err) {
-            alert('Registration failed');
             console.error(err);
+            if (err.response && err.response.data) {
+                // Format Django validation errors
+                let errorMsg = 'Registration failed:\n';
+                const data = err.response.data;
+                
+                // If data is an object like { username: ["error1"], password: ["error2"] }
+                if (typeof data === 'object') {
+                    Object.keys(data).forEach(key => {
+                        errorMsg += `${key}: ${data[key]}\n`;
+                    });
+                } else {
+                    errorMsg += JSON.stringify(data);
+                }
+                alert(errorMsg);
+            } else {
+                alert('Registration failed. Please check your connection.');
+            }
         }
     };
 
